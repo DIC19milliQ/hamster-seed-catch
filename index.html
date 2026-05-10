@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ひまわりの種キャッチゲーム</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <section class="title-panel" aria-label="アイテム説明">
+        <p class="eyebrow">Items</p>
+        <ul class="item-guide">
+          <li><span class="item-icon item-seed" aria-hidden="true"></span><span>ヒマワリの種<br><strong>+1点 / Miss -1</strong></span></li>
+          <li><span class="item-icon item-gold" aria-hidden="true"></span><span>黄金の種<br><strong>+5点 / Miss -1</strong></span></li>
+          <li><span class="item-icon item-steak" aria-hidden="true"></span><span>お肉<br><strong>+10点 / スピード↑</strong></span></li>
+          <li><span class="item-icon item-carrot" aria-hidden="true"></span><span>野菜<br><strong>+10点 / スピード↓</strong></span></li>
+          <li><span class="item-icon item-heart" aria-hidden="true"></span><span>ハート<br><strong>Life +1</strong></span></li>
+          <li><span class="item-icon item-rock" aria-hidden="true"></span><span>岩<br><strong>Life -1</strong></span></li>
+          <li><span class="item-icon item-wheel" aria-hidden="true"></span><span>回し車<br><strong>足止め</strong></span></li>
+        </ul>
+        <button id="actionButton" class="action-button" type="button">右に走る</button>
+      </section>
+
+      <section class="play-panel" aria-label="ゲーム画面">
+        <div class="hud" aria-live="polite">
+          <span>Score: <strong id="score">0</strong></span>
+          <span>Life: <strong id="lives">3</strong></span>
+          <span>Miss: <strong id="misses">0/2</strong></span>
+          <span>Time: <strong id="time">0</strong>s</span>
+          <span id="statusText">Ready</span>
+          <button id="muteButton" class="sound-button" type="button" aria-pressed="false">Sound ON</button>
+        </div>
+        <canvas id="gameCanvas" width="720" height="480" aria-label="ひまわりの種キャッチゲーム"></canvas>
+        <div id="overlay" class="overlay is-visible">
+          <div class="overlay-card">
+            <p class="overlay-kicker">Ready</p>
+            <h2 id="overlayTitle">種をキャッチしよう</h2>
+            <p id="overlayText">Startで開始。ゲーム中は操作ボタン、Space、Enter、テンキーで走る/止まるを切り替えます。</p>
+            <button id="restartButton" type="button">Start</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
